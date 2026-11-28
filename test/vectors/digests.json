@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "allowanceHash": "0x37931603435d8fb8c4341674a6c549aff567fff408b9f99df72b65dbf8a675b3",
+      "calldataHash": "0x769fd8efd27490b9ddc359ac1b585337806c24ab4de8b38ca74ece1343401576",
+      "digest": "0x080cc5e7e119155b62a940bb7a6a3abf1175dfe5b6efdcdfed4eff868e21d16e",
+      "nativeHash": "0x03413046c43a846d36c464a9f011b8b9227226ffded1a990ce3568d4a44780c2"
+    },
+    {
+      "allowanceHash": "0x52d96add56e740ec99f09d7cbb9a78a230631456c3ee578b7eda8e6a598a0b2b",
+      "calldataHash": "0xebefa15d9f0a7ef1c286f303ec94efc4a037a646580c49476305c976d4d95a2b",
+      "digest": "0x1b3abf1ec52282e5c3d927583d1bb4c964851473d385f318afe11db996c0d20b",
+      "nativeHash": "0xbc00202a422c898a0712b59b641709df0078448a5c698efe4888290ebf746a35"
+    },
+    {
+      "allowanceHash": "0xf31ceea4051e3435a7f36ab275798ef7a16d24ff631c08d5369fa4c1b81bd83b",
+      "calldataHash": "0x9fb6a89cbf4e80ea1b43a969e69cc1557e0e315ebcfc58e660918d1bc0d61c44",
+      "digest": "0x27f39efb0c4fd7c850d0b8c4853db265040d428ee4e20d659e906e94416f7e1f",
+      "nativeHash": "0x2e82df8764a4130d9315b433a68847bdda10996fa4d49fce6cda9b68efb1a4a5"
+    },
+    {
+      "allowanceHash": "0xc6d491e2d333ba7edd16d55eb9ba9ed37f2ab2d035819e8cddf6f7465b2193cc",
+      "calldataHash": "0x0feed27e8b3c59220cfb347cf900cedbbab7492699287839ec127926c1facfdd",
+      "digest": "0x5f7a8a401d9c8bc2b2452473e005b210bf58e2d2813182da82778926769bf97c",
+      "nativeHash": "0xcbb656e792b9aa7ea9a709f4257e1188ee7b57f6f407ebe97142ea10664a8780"
+    },
+    {
+      "allowanceHash": "0xd86158a91dde5c3efb39c65fe18931a25ef919eefb2e6384f56168774aa2ae6c",
+      "calldataHash": "0x566dd226c831d39c452f6385bf223299362284843f4aac09095bd3c75f3676a4",
+      "digest": "0x9119c4f8251e68189f6c5f1f3f97c079016659236e47bf97d95309df7e267350",
+      "nativeHash": "0xd9b993871f150de0c4e090e013766ca12fe00e8429f0f66a7a81aed4eeaef2f1"
+    },
+    {
+      "allowanceHash": "0x00c481ceaadc9d925a91d0275190d5c62698b3e98bdd1c3f149d8284dbbc2784",
+      "calldataHash": "0xe8af9ee65a98b75bd6744310e915469821e7e931db7b472c9e9b14573c1cc1c3",
+      "digest": "0x7798a2389d146a822eccd4b4aa604c97161c88af901210423888a53dd1842b77",
+      "nativeHash": "0xc35c989d6f0e6d0a3fb8e53d5f4da7c0ac69b5d4f905c31ec2177cac3d804c63"
+    },
+    {
+      "allowanceHash": "0xa69f60dc2374fbf809d4ccfa24c5f449b02bf39ac37948857fb4653650a43916",
+      "calldataHash": "0xeb5d7a855c8503cd2fb538233b193065aa9897975d4d65d40892152f6c7b5a2a",
+      "digest": "0x84b96af1ed014528698ca0932f5de9ba1769cb281749eefe1937c2a207dcfdaf",
+      "nativeHash": "0x749a83a07bf5c5e527da58b015b00242c866741b39b90d9873da17548f571b3f"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# UvRouter, UvPriceFloorEnforcer, UvSpendCapEnforcer. See README.md and SECURITY.md.
+#
+#   ./setup.sh && forge test                 # unit, fuzz, invariant (fork tests skip)
+#   BASE_RPC=https://base-rpc.publicnode.com forge test   # also the Base fork tests
+#   BSC_RPC=https://bsc-rpc.publicnode.com forge test     # also the BSC fork tests
+#
+# lib/ holds pinned copies of forge-std v1.9.7, Uniswap permit2 cc56ad0f and
+# solmate (permit2's dependency), fetched by ./setup.sh.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+libs = ["lib"]
+# Compiler picked per file from its pragma: the contracts pin 0.8.38 (`transient`
+# state variables, EIP-1153; 0.8.38 is the first release with an empty
+# known-bug list); older forge may not list it: put the sha256-checked binary
+# in ~/.local/share/svm/0.8.38/solc-0.8.38.
+# Permit2's own sources pin 0.8.17 and are compiled only so the unit tests
+# can deploy the real Permit2 (test/utils/Permit2Artifact.sol).
+auto_detect_solc = true
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1000000
+bytecode_hash = "none"
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "permit2/=lib/permit2/",
+    "solmate/=lib/permit2/lib/solmate/",
+]
+# Permit2 (tests only) needs via-IR, as upstream builds it. UvRouter is built
+# with the legacy pipeline. Restrict only Permit2.sol and the file that
+# imports it: forge also applies a restriction to every file that imports a
+# restricted file, so "lib/permit2/**" would catch UvRouter through its
+# ISignatureTransfer import. UvRouterTest checks the artifact.
+additional_compiler_profiles = [{ name = "permit2", via_ir = true }]
+compilation_restrictions = [
+    { paths = "lib/permit2/src/Permit2.sol", via_ir = true },
+    { paths = "test/utils/Permit2Artifact.sol", via_ir = true },
+]
+# deployCode("Permit2.sol:Permit2") reads its artifact. A filtered run
+# (forge test --match-*) compiles only src/ and the selected tests, so run a
+# plain `forge build` once first. Vectors.t.sol reads test/vectors/.
+# Fork tests are skipped (not failed) when BASE_RPC / BSC_RPC is unset.
+fs_permissions = [{ access = "read", path = "./out" }, { access = "read", path = "./test/vectors" }]
+
+[profile.default.fuzz]
+runs = 1000
+
+[profile.default.invariant]
+runs = 256
+depth = 32
+fail_on_revert = false
+
+[profile.ci.fuzz]
+runs = 10000

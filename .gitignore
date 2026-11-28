@@ -1,0 +1,5 @@
+out/
+cache/
+broadcast/
+# Pinned third-party sources: ./setup.sh fetches them (sha256-checked).
+lib/
