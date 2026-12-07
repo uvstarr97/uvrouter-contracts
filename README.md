@@ -112,8 +112,10 @@ forge script script/CheckDeployed.s.sol --rpc-url https://base-rpc.publicnode.co
 
 ## Reviews
 
-Four internal review rounds; no external audit yet. Threat model, every
-external call and open questions are in [SECURITY.md](SECURITY.md).
+Four internal review rounds of UvRouter on BNB Chain, and an internal review
+of the Base contracts in [reviews/base-1.2.0.md](reviews/base-1.2.0.md). No
+external audit. Threat model, every external call and open questions are in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
