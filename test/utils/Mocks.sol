@@ -232,6 +232,15 @@ contract MiniV3Pool {
         mode = m;
     }
 
+    /// Initialized and in range.
+    function slot0() external pure returns (uint160, int24, uint16, uint16, uint16, uint8, bool) {
+        return (uint160(1 << 96), 0, 0, 0, 0, 0, true);
+    }
+
+    function liquidity() external pure returns (uint128) {
+        return 1;
+    }
+
     function swap(address recipient, bool zeroForOne, int256 amountSpecified, uint160, bytes calldata data)
         external
         returns (int256 a0, int256 a1)
@@ -283,7 +292,7 @@ contract MiniV3Deployer {
 }
 
 // -------------------------------------------------------------------------
-// v1.2: Aerodrome classic and Slipstream CL, deployed as EIP-1167 clones of
+// Aerodrome classic and Slipstream CL, deployed as EIP-1167 clones of
 // one implementation (CREATE2 salt as on Base). The Aerodrome pool prices
 // itself (getAmountOut) and checks K on its balances like the real one; its
 // stable curve is constant-sum here (the real x3y+xy3 is proven on the fork).
