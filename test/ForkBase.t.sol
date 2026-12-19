@@ -344,7 +344,7 @@ contract ForkBaseTest is PermitSigner {
     }
 
     // ------------------------------------------------------------------
-    // Review round 4 regressions (fork)
+    // Review 4 regressions (fork)
     // ------------------------------------------------------------------
 
     /// F-1: targets + methods + floor only. A fair minOut paid to the attacker is now refused.
@@ -403,7 +403,7 @@ contract ForkBaseTest is PermitSigner {
         _redeemRaw(d, cd);
     }
 
-    /// F-2 with the offset word pinned too (R2): refused, and the canonical honest swap passes.
+    /// F-2 with the offset word pinned too: refused, and the canonical honest swap passes.
     function test_F2_offsetPinned_blocks_honestPasses() public {
         Delegation memory d = _recipientPinned(true);
         uint256 f = enforcer.floor(_terms(100), WETH, USDC, 3 ether);
@@ -428,7 +428,7 @@ contract ForkBaseTest is PermitSigner {
         return abi.encode(groups);
     }
 
-    /// F-3 (composition rule R3): a floor inside a LogicalOr group is skipped by
+    /// F-3: a floor inside a LogicalOr group is skipped by
     /// picking the other group, whose selection is in the unsigned args.
     function test_F3_floorInsideLogicalOr_isSkippable() public {
         Caveat[] memory c = new Caveat[](3);
@@ -442,7 +442,7 @@ contract ForkBaseTest is PermitSigner {
         assertLt(IERC20B(USDC).balanceOf(user) - before, enforcer.floor(_terms(100), WETH, USDC, 3 ether) / 2);
     }
 
-    /// R3 followed: the floor top-level next to the same LogicalOr. Every group choice is floored.
+    /// The floor top-level next to the same LogicalOr. Every group choice is floored.
     function test_F3_topLevelFloor_holds() public {
         Caveat[] memory c = new Caveat[](4);
         c[0] = Caveat(ALLOWED_TARGETS, abi.encodePacked(address(router)), "");

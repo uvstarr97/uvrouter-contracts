@@ -267,7 +267,7 @@ contract PriceFloorTest is Local {
     }
 
     // ------------------------------------------------------------------
-    // Review round 4 regressions
+    // Review 4 regressions
     // ------------------------------------------------------------------
 
     /// F-1: a fair minOut to a recipient the terms do not list is refused.

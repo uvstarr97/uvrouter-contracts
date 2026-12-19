@@ -8,7 +8,7 @@ This is an internal review by the uvstack team, not an external audit. No outsid
 
 We found no Critical, High, Medium or Low issue in the deployed contracts. This review records three Info items, all accepted and documented. The deployed bytecode is the build of the tagged source below.
 
-Two reviews ran before deployment, one of the router and the price floor and one of the spend cap. Every finding from them was fixed or written into the usage rules before the contracts went live. They are listed under [Before deployment](#before-deployment).
+Two reviews ran before deployment, one of the router and the price floor and one of the spend cap. Every issue they raised was fixed or written into the usage rules before the contracts went live. They are listed under [Before deployment](#before-deployment).
 
 | Review | Scope | Critical | High | Medium | Low | Info |
 |---|---|---|---|---|---|---|
@@ -81,11 +81,11 @@ Configuration read from the chain:
 | Spend cap: terms | Holds. Router not zero, 1 to 16 tokens, each once, every cap above zero. |
 | Calldata decoding | Holds. Both enforcers read the same `tokenIn`, `amountIn`, `tokenOut`, `minOut` and `recipient` the router reads, for any encoding the router accepts. `tokenIn` and `amountIn` are static head words at fixed offsets. An address word with dirty high bits is refused, as in the router. |
 
-## Findings
+## Issues
 
 ### This review
 
-| ID | Severity | Finding | Outcome |
+| ID | Severity | Issue | Outcome |
 |---|---|---|---|
 | R-1 | Info | Neither enforcer restricts the route. A delegate key can send a swap through pools it controls and keep the difference between the market price and the floor. On a Base fork, 1,000 USDC sold for WETH through two V2 pairs of an attacker's own token, at a 300 bps tolerance, delivered about 300 bps less than the Chainlink value. Per swap the loss is bounded by `toleranceBps` plus the gap between the feed and the market; over a delegation, by the spend cap. | By design. The signing client should restrict intermediate tokens and use a tolerance near 100 bps. |
 | R-2 | Info | Chainlink answer bounds. The ETH/USD and cbBTC/USD aggregators have a `minAnswer` of 1 and no `maxAnswer` that can bind. USDC/USD has a `maxAnswer` of 1.05 USD: if USDC traded above that, the floor for selling USDC would sit under the market. | Documented. |
@@ -93,16 +93,16 @@ Configuration read from the chain:
 
 ### Before deployment
 
-Both reviews ran on 2026-11-27, before deployment, and wrote their own tests, including fork tests against the real DelegationManager on Base. Where a finding describes the code, that code was changed before deployment.
+Both reviews ran on 2026-11-27, before deployment, and wrote their own tests, including fork tests against the real DelegationManager on Base. Where an issue describes the code, that code was changed before deployment.
 
 #### Router and price floor
 
-UvRouter 1.2.0 (the Aerodrome and Slipstream venues) and UvPriceFloorEnforcer. No exploitable issue in the router or in the enforcer's own math and decoding. The High and both Medium findings were about how the enforcer composes with other caveats in a delegation. Severities are the reviewer's.
+UvRouter 1.2.0 (the Aerodrome and Slipstream venues) and UvPriceFloorEnforcer. No exploitable issue in the router or in the enforcer's own math and decoding. The High and both Medium issues were about how the enforcer composes with other caveats in a delegation. Severities are the reviewer's.
 
-| ID | Severity | Finding | Outcome |
+| ID | Severity | Issue | Outcome |
 |---|---|---|---|
 | P-1 | High | The floor did not read the recipient. In a delegation with only target, method and floor caveats, a stolen delegate key could sell the user's tokens to its own address at a fair `minOut`. | Fixed. The terms carry a recipient list that the enforcer checks, and an empty list is refused. |
-| P-2 | Medium | A recipient pin with the framework's fixed-offset calldata enforcer could be dodged by relocating the `SwapParams` struct. | Fixed in the enforcer, which decodes the recipient from the struct the router pays. Delegations that also pin tokens or hops at fixed offsets must pin the offset words as well. |
+| P-2 | Medium | A recipient pin with the framework's fixed-offset calldata enforcer could be dodged by relocating the `SwapParams` struct. | Resolved in the enforcer, which decodes the recipient from the struct the router pays. Delegations that also pin tokens or hops at fixed offsets must pin the offset words as well. |
 | P-3 | Medium | A floor inside a `LogicalOrWrapper` group can be skipped, because the redeemer picks the group. | Usage rule: the floor is a top-level caveat on the root delegation the user signs. |
 | P-4 | Low | `toleranceBps` and `maxAge` had no upper bound. | Fixed: at most 500 bps and 2 days. |
 | P-5 | Low | Base DAI liquidity was too thin for its oracle price to be realizable. | Configuration: the floor tokens are WETH, USDC and cbBTC. |
@@ -118,7 +118,7 @@ UvRouter 1.2.0 (the Aerodrome and Slipstream venues) and UvPriceFloorEnforcer. N
 
 UvSpendCapEnforcer. No way found to sell over the cap: not through several executions, re-entry, re-delegation, revert and retry, non-canonical encoding, or batch, try, native or Permit2 calls. Severities in this table are as we rate them now.
 
-| ID | Severity | Finding | Outcome |
+| ID | Severity | Issue | Outcome |
 |---|---|---|---|
 | S-1 | Low | Two cap caveats on one delegation share one counter, so each swap counts twice and the budget halves. It fails safe, but a wallet showing the remaining budget would be wrong. | Usage rule: one cap caveat per delegation. |
 | S-2 | Info | The `delegator` in the `Spent` event is the delegator of the link that carries the caveat, which on a re-delegation is not the account whose tokens moved. | Documented. Read `spent()` for the remaining budget. |

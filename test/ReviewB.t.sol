@@ -414,10 +414,9 @@ contract ReviewBTest is Local {
         return swapAs(key, t, amt, uint256(keccak256(abi.encode(amt, p.hops.length))), p);
     }
 
-    /// FINDING B-1 (fixed): a rebasing/reflection output token that credits
-    /// the router while it delivers used to leave a residue in the router,
-    /// which the next swap selling that token collected. The router now
-    /// sweeps tokenOut to the payer after delivering.
+    /// B-1: a rebasing/reflection output token that credits the router while
+    /// it delivers must not leave a residue for the next swap to collect. The
+    /// router sweeps tokenOut to the payer after delivering.
     function test_B1_rebasingTokenOut_residueRefundedToPayer() public {
         RebaseToken r = new RebaseToken();
         address pool = v3p.deploy(address(A), address(r), 100, 1, 1);

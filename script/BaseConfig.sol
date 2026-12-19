@@ -25,7 +25,7 @@ library BaseConfig {
     address internal constant ETH_USD = 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70; // 1200 s
     address internal constant USDC_USD = 0x7e860098F58bBFC8648a4311b374B1D669a2bc6B; // 86400 s
     address internal constant CBBTC_USD = 0x07DA0E54543a844a80ABE69c8A12F22B3aA59f9D; // 1200 s
-    /// @notice "L2 Sequencer Uptime Status Feed"; answer 0 = up.
+    /// @notice Chainlink L2 sequencer uptime feed; answer 0 = up.
     address internal constant SEQUENCER_UPTIME = 0xBCF85224fc0756B9Fa45aA7892530B47e10b6433;
     uint256 internal constant SEQUENCER_GRACE = 3600;
 

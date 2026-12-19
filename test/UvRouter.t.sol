@@ -493,7 +493,7 @@ contract UvRouterTest is Local {
         swapAs(aliceKey, address(A), amount, 0, p);
     }
 
-    /// Audit C-1: UvRouter must come out of the legacy pipeline, not via-IR.
+    /// C-1: UvRouter must come out of the legacy pipeline, not via-IR.
     /// solc writes settings.viaIR into the metadata only when it is on.
     function test_build_uvRouterIsNotViaIr() public view {
         string memory art = vm.readFile("out/UvRouter.sol/UvRouter.json");

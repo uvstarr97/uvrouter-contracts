@@ -24,7 +24,7 @@ interface IUniV3PoolA {
     function mint(address, int24, int24, uint128, bytes calldata) external returns (uint256, uint256);
 }
 
-/// Review A, ported from the reviewer's PoC suite.
+/// Review A, ported from the reviewer's test suite.
 /// Fork PoCs: BSC_RPC=https://bsc-rpc.publicnode.com forge test --match-contract AuditAFork -vv
 contract AuditAFork is PermitSigner {
     address constant UNI_V3_FACTORY = 0xdB1d10011AD0Ff90774D0C6Bb92e5C5c8b4461F7;
@@ -156,7 +156,7 @@ contract Wallet1271 {
     }
 }
 
-/// Audit A, local PoCs (no network), and the fix round's regression tests.
+/// Review A, local tests (no network) and regression tests.
 contract AuditALocal is Local {
     /// A-02: anything sitting in the router (a mistaken transfer, an airdrop)
     /// belongs to whoever swaps next: here eve takes 1e18 B for 1e6 wei of BNB.
