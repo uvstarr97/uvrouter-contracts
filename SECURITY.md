@@ -492,7 +492,8 @@ wording and NatSpec say so. Three Low, all fixed before deployment: more
 grant selectors refused, the ERC-1820 registry and its manager selectors
 refused, and `CheckDeployed14` compares runtime code. Regression tests:
 `test/v14/Bounds14.t.sol`, `test/v14/ForkGrants14.t.sol`,
-`test/v14/Adversarial14.t.sol`.
+`test/v14/Adversarial14.t.sol`. Full report:
+[reviews/uvrouter-1.4.0.md](reviews/uvrouter-1.4.0.md).
 
 UvRouter 1.2.0 and earlier: four review rounds.
 

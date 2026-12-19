@@ -224,8 +224,7 @@ forge script script/CheckDeployed.s.sol --rpc-url https://base-rpc.publicnode.co
 
 Internal reviews only; no external audit.
 
-- UvRouter14 and UvExecutor14: an internal review and a re-review before
-  deployment, summarised in [SECURITY.md](SECURITY.md#uvrouter14-and-uvexecutor14).
+- UvRouter14 and UvExecutor14: [reviews/uvrouter-1.4.0.md](reviews/uvrouter-1.4.0.md).
 - The Base 1.2.0 contracts: [reviews/base-1.2.0.md](reviews/base-1.2.0.md).
 - Four earlier review rounds of UvRouter on BNB Chain, summarised in
   [SECURITY.md](SECURITY.md#reviews).
