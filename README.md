@@ -2,11 +2,15 @@
 
 Solidity contracts behind the uvstack swap router.
 
+- **UvRouter15** and **UvExecutor15** (1.5.0, `src/v15/`): as 1.4.0, but each
+  swap names the executor that makes its calls, and the fee is set in parts
+  per million. See [UvRouter 1.5.0](#uvrouter-150) below.
 - **UvRouter14** and **UvExecutor14** (1.4.0, `src/v14/`): exact-input swaps
   over any route the off-chain router builds. UvRouter14 holds the approvals
   and Permit2 signatures, takes the fee and checks `minOut`. UvExecutor14
   makes the route's calls with the tokens the router sends it, and holds no
-  approval and no balance between swaps.
+  approval and no balance between swaps. The uvstack router API uses this
+  version by default.
 - **UvRouter** 1.2.0 with **UvPriceFloorEnforcer** and **UvSpendCapEnforcer**
   (`src/`): a fixed-venue router and two MetaMask Delegation Framework
   caveats. See [UvRouter 1.2.0](#uvrouter-120) below.
@@ -17,11 +21,19 @@ Base (chain 8453).
 
 | Contract | Address |
 |---|---|
+| UvRouter15 1.5.0 | [`0xa4Ec931E88157463898A583EA95769B5AFc3Cffe`](https://basescan.org/address/0xa4Ec931E88157463898A583EA95769B5AFc3Cffe) |
+| UvExecutor15 | [`0x0fbA1c2cd717552b4A33BBeB45fB2f7B63baA895`](https://basescan.org/address/0x0fbA1c2cd717552b4A33BBeB45fB2f7B63baA895) |
 | UvRouter14 1.4.0 | [`0xD955857b142066118F8cFad7d4e6D9669b80570B`](https://basescan.org/address/0xD955857b142066118F8cFad7d4e6D9669b80570B#code) |
 | UvExecutor14 | [`0xa548F2B92Ee28ffBdA0cEc63322611Ea79927684`](https://basescan.org/address/0xa548F2B92Ee28ffBdA0cEc63322611Ea79927684#code) |
 | UvRouter 1.2.0 | [`0x0Dc5Cf7AeD22AC4D0D03eC4f28227A1BCC571261`](https://basescan.org/address/0x0Dc5Cf7AeD22AC4D0D03eC4f28227A1BCC571261#code) |
 | UvPriceFloorEnforcer | [`0x98ac73737236Ccf0ED7fFcc9cc351e784E5D8cE5`](https://basescan.org/address/0x98ac73737236Ccf0ED7fFcc9cc351e784E5D8cE5#code) |
 | UvSpendCapEnforcer | [`0x6C805c7A51e975b7dBE5eAacEb51Bd3192334b6D`](https://basescan.org/address/0x6C805c7A51e975b7dBE5eAacEb51Bd3192334b6D#code) |
+
+UvRouter15 and UvExecutor15 were deployed on 2026-12-30 from
+`0x12Ca91ba0943945843A2773A8a34cc9cCd6d7f4e`, which is also the router's
+owner and fee recipient. The minimum fee is 0 and the maximum 1%. Both are
+verified on Sourcify and their bytecode is identical to `src/v15/` built with
+the settings below.
 
 UvRouter14 and UvExecutor14 were deployed on 2026-12-19 from
 `0x12Ca91ba0943945843A2773A8a34cc9cCd6d7f4e`, which is also the router's
@@ -30,6 +42,8 @@ their bytecode is identical to `src/v14/` built with the settings below.
 
 | | Runtime codehash |
 |---|---|
+| UvRouter15 | `0x7fa8e47a6afc2a7d09b8dbf7f4465691df87bfb646dbfd5aa77033d4ff9f68e6` |
+| UvExecutor15 | `0xf5701cd520b5e9a8c27c9ea8398a45ff1f757bcfcac971ddab1cc2bb15e6c937` |
 | UvRouter14 | `0x948f984dfe6a3326cdb58cda6bb81729bb33032b4f9b298d305c910c83c8e246` |
 | UvExecutor14 | `0xe890fa4a25989a3741d3fbf795433da56f338886ea77ae75564526b78f55cc15` |
 
@@ -66,6 +80,24 @@ BSC_RPC=https://bsc-rpc.publicnode.com forge test    # ForkBsc, ForkAllowance, R
 Build settings that matter for bytecode: solc 0.8.38, legacy pipeline (no
 via-IR), optimizer 1,000,000 runs, EVM `cancun`, `bytecode_hash = "none"`.
 
+## Check the 1.5 deployment yourself
+
+`CheckDeployed15` in `script/v15/Deploy15.s.sol` sends nothing. It reads the
+settings of both contracts, checks that the deployer created them at the
+given nonce, and compares their runtime code with a build of this source.
+
+```sh
+forge build
+ROUTER=0xa4Ec931E88157463898A583EA95769B5AFc3Cffe \
+EXECUTOR=0x0fbA1c2cd717552b4A33BBeB45fB2f7B63baA895 \
+FEE_RECIPIENT=0x12Ca91ba0943945843A2773A8a34cc9cCd6d7f4e \
+OWNER=0x12Ca91ba0943945843A2773A8a34cc9cCd6d7f4e \
+MIN_FEE_PPM=0 SIGNER=0x12Ca91ba0943945843A2773A8a34cc9cCd6d7f4e NONCE=31 \
+forge script script/v15/Deploy15.s.sol:CheckDeployed15 --rpc-url https://mainnet.base.org
+```
+
+`FEE_RECIPIENT` and `OWNER` must be the current values, as for 1.4 below.
+
 ## Check the 1.4 deployment yourself
 
 `CheckDeployed14` in `script/v14/Deploy14.s.sol` sends nothing. It reads
@@ -84,6 +116,27 @@ forge script script/v14/Deploy14.s.sol:CheckDeployed14 --rpc-url https://mainnet
 
 `FEE_RECIPIENT` and `OWNER` must be the current values; read them with
 `cast call <router> "feeRecipient()(address)"` and `"owner()(address)"`.
+
+## UvRouter 1.5.0
+
+Steps, payment kinds, refused targets and selectors, refunds and owner rights
+are those of 1.4.0, described below. What differs:
+
+- A swap has an `executor` and a `route` instead of a list of steps. For
+  UvExecutor15, `route` is `abi.encode(Step[])`. The router calls an executor
+  only as `ROUTER()` and `run`, and refuses it if `ROUTER()` is another
+  address.
+- **Integrators:** accept only the UvExecutor15 address published here, and
+  always read an address together with its chain. Anyone can write an
+  executor. A bad one can keep the whole input and return only `minOut`.
+- On the Permit2 path the signature covers the executor and the route. The
+  route is signed as one `bytes` value, so a wallet cannot show its steps.
+- `feePpm` replaces `feeBps`: parts per million, 100 = 1 bp, from 0 to 10,000
+  (1%). With a fee of 0 no fee transfer is made.
+- As in 1.4.0, the fee applies to the output the router delivers. Output that
+  a caller's own steps send elsewhere pays no fee.
+
+[SECURITY.md](SECURITY.md) covers 1.4.0 and 1.2.0.
 
 ## UvRouter14 and UvExecutor14
 
